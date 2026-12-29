@@ -72,6 +72,21 @@ jobs:
           echo '--- Godot Android settings ---'
           find "$HOME/.config/godot" -maxdepth 2 -type f -print -exec grep -E 'android_sdk|debug_keystore|export/android' {} \; 2>/dev/null || true
 
+      - name: Diagnose Android SDK packages and templates
+        shell: bash
+        run: |
+          echo '--- SDK directories ---'
+          for d in /usr/lib/android-sdk/platforms /usr/lib/android-sdk/build-tools /usr/lib/android-sdk/platform-tools /usr/lib/android-sdk/cmdline-tools; do
+            echo "### $d"
+            if [ -d "$d" ]; then ls -la "$d"; else echo 'MISSING'; fi
+          done
+          echo '--- Godot export templates ---'
+          find "$HOME/.local/share/godot/export_templates" -maxdepth 3 -type f | head -40 || true
+          echo '--- Android SDK packages ---'
+          if command -v sdkmanager >/dev/null 2>&1; then sdkmanager --list_installed || true; else echo 'sdkmanager not found'; fi
+          echo '--- Keystore ---'
+          ls -l "$HOME/debug.keystore"
+
       - name: Export APK
         shell: bash
         run: |
