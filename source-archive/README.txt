@@ -1,0 +1,1 @@
+The five part*.b64 files are the base64-encoded Godot source archive. GitHub Actions concatenates and decodes them before exporting the Android debug APK.
