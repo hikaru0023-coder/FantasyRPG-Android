@@ -74,6 +74,11 @@ jobs:
           unzip -q /tmp/fantasy_rpg_android_starter.zip
           test -f "$PROJECT_DIR/project.godot"
           test -f "$PROJECT_DIR/export_presets.cfg"
+          for patch in patches/*.patch; do
+            [ -f "$patch" ] || continue
+            git apply --check "$patch"
+            git apply "$patch"
+          done
 
       - name: Import project resources
         shell: bash
