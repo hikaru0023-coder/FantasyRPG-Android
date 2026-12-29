@@ -31,6 +31,14 @@ jobs:
           if [ -d /root/.config/godot ]; then
             cp -a /root/.config/godot/. "$HOME/.config/godot/"
           fi
+          if [ -f /root/debug.keystore ]; then
+            cp /root/debug.keystore "$HOME/debug.keystore"
+          fi
+          SETTINGS_FILE="$HOME/.config/godot/editor_settings-4.3.tres"
+          if [ -f "$SETTINGS_FILE" ]; then
+            sed -i "s|/root/debug.keystore|$HOME/debug.keystore|g" "$SETTINGS_FILE"
+          fi
+          test -f "$HOME/debug.keystore"
           if [ -d /root/.local/share/godot/export_templates/4.3.stable ]; then
             cp -a /root/.local/share/godot/export_templates/4.3.stable "$HOME/.local/share/godot/export_templates/"
           fi
