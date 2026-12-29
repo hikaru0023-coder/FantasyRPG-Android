@@ -1,11 +1,6 @@
 diff --git a/fantasy_rpg_android/scripts/battle.gd b/fantasy_rpg_android/scripts/battle.gd
 --- a/fantasy_rpg_android/scripts/battle.gd
 +++ b/fantasy_rpg_android/scripts/battle.gd
-@@ -327,7 +327,7 @@ func _cycle_target(direction: int) -> void:
- func _update_command_buttons() -> void:
-     for i in range(command_buttons.size()):
+@@ -330 +330 @@
 -        var label := COMMANDS[i]
 +        var label: String = str(COMMANDS[i])
-         if i == 3:
-             label = label % potion_count
-         command_buttons[i].text = ("▶ " if i == selected_command else "　") + label
