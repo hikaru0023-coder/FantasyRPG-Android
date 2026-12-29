@@ -69,8 +69,9 @@ jobs:
           [resource]
           export/android/android_sdk_path = "$ANDROID_HOME"
           export/android/java_sdk_path = "$JAVA_HOME"
-          export/android/ndk_path = "$ANDROID_HOME/ndk/23.2.8568313"
-          export/android/cmake_path = "$ANDROID_HOME/cmake/3.10.2.4988404"
+          export/android/debug_keystore = "$RUNNER_TEMP/debug.keystore"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
           EOF
           godot --version
           java -version
@@ -89,7 +90,6 @@ jobs:
           test -f "$PROJECT_DIR/project.godot"
           test -f "$PROJECT_DIR/export_presets.cfg"
           python3 - <<'PY'
-          import os
           from pathlib import Path
           source = Path("fantasy_rpg_android/scripts/battle.gd")
           code = source.read_text(encoding="utf-8")
@@ -100,21 +100,6 @@ jobs:
               source.write_text(code, encoding="utf-8")
           elif new_line not in code:
               raise SystemExit("Could not locate command label declaration to patch")
-          preset = Path("fantasy_rpg_android/export_presets.cfg")
-          settings = preset.read_text(encoding="utf-8")
-          if "keystore/debug=" not in settings:
-              newline = chr(10)
-              marker = "package/signed=true" + newline
-              addition = (
-                  marker
-                  + 'keystore/debug="' + os.environ["RUNNER_TEMP"] + '/debug.keystore"' + newline
-                  + 'keystore/debug_user="androiddebugkey"' + newline
-                  + 'keystore/debug_password="android"' + newline
-              )
-              if marker not in settings:
-                  raise SystemExit("Could not locate package/signed option in Android export preset")
-              settings = settings.replace(marker, addition, 1)
-              preset.write_text(settings, encoding="utf-8")
           PY
 
       - name: Import project resources
