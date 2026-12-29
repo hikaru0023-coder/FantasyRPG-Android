@@ -104,6 +104,10 @@ jobs:
 
       - name: Export APK
         shell: bash
+        env:
+          GODOT_ANDROID_KEYSTORE_DEBUG_PATH: ${{ runner.temp }}/debug.keystore
+          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
         run: |
           mkdir -p build/android
           godot --headless --path "$PROJECT_DIR" --verbose --export-debug "Android Debug" "$GITHUB_WORKSPACE/build/android/FantasyRPG-debug.apk"
