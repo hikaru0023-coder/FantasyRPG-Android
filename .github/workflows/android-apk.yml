@@ -103,12 +103,13 @@ jobs:
           preset = Path("fantasy_rpg_android/export_presets.cfg")
           settings = preset.read_text(encoding="utf-8")
           if "keystore/debug=" not in settings:
-              marker = 'package/signed=true\\n'
+              newline = chr(10)
+              marker = "package/signed=true" + newline
               addition = (
                   marker
-                  + 'keystore/debug="' + os.environ["RUNNER_TEMP"] + '/debug.keystore"\\n'
-                  + 'keystore/debug_user="androiddebugkey"\\n'
-                  + 'keystore/debug_password="android"\\n'
+                  + 'keystore/debug="' + os.environ["RUNNER_TEMP"] + '/debug.keystore"' + newline
+                  + 'keystore/debug_user="androiddebugkey"' + newline
+                  + 'keystore/debug_password="android"' + newline
               )
               if marker not in settings:
                   raise SystemExit("Could not locate package/signed option in Android export preset")
