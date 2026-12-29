@@ -52,6 +52,18 @@ jobs:
         run: |
           godot --headless --path "$PROJECT_DIR" --editor --quit
 
+      - name: Diagnose Android export configuration
+        shell: bash
+        run: |
+          echo "HOME=$HOME"
+          echo "ANDROID_HOME=${ANDROID_HOME:-unset}"
+          echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-unset}"
+          find / -maxdepth 4 -type d -name 'build-tools' 2>/dev/null | head -20
+          echo '--- Android export preset ---'
+          cat "$PROJECT_DIR/export_presets.cfg"
+          echo '--- Godot Android settings ---'
+          find "$HOME/.config/godot" -maxdepth 2 -type f -print -exec grep -E 'android_sdk|debug_keystore|export/android' {} \; 2>/dev/null || true
+
       - name: Export APK
         shell: bash
         run: |
