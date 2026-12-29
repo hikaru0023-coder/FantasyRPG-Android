@@ -76,11 +76,18 @@ jobs:
           unzip -q /tmp/fantasy_rpg_android_starter.zip
           test -f "$PROJECT_DIR/project.godot"
           test -f "$PROJECT_DIR/export_presets.cfg"
-          for patch in patches/*.patch; do
-            [ -f "$patch" ] || continue
-            git apply --check "$patch"
-            git apply "$patch"
-          done
+          python3 - <<'PY'
+          from pathlib import Path
+          source = Path("fantasy_rpg_android/scripts/battle.gd")
+          code = source.read_text(encoding="utf-8")
+          old_line = "        var label := COMMANDS[i]"
+          new_line = "        var label: String = str(COMMANDS[i])"
+          if old_line in code:
+              code = code.replace(old_line, new_line, 1)
+              source.write_text(code, encoding="utf-8")
+          elif new_line not in code:
+              raise SystemExit("Could not locate command label declaration to patch")
+          PY
 
       - name: Import project resources
         shell: bash
