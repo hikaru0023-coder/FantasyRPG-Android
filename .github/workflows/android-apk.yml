@@ -47,12 +47,17 @@ jobs:
           echo "Installed NDKs (using runner-provided NDK if present):"
           ls "$ANDROID_HOME/ndk" || true
 
-      - name: Set up Godot 4.3 and export templates
-        uses: lihop/setup-godot@v3
-        with:
-          version: 4.3-stable
-          export-templates: true
-          cache: false
+      - name: Install Godot 4.3 and Android export templates
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/godot" "$HOME/.local/share/godot/export_templates/4.3.stable"
+          curl -fsSL "https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip" -o "$RUNNER_TEMP/godot/godot.zip"
+          unzip -q "$RUNNER_TEMP/godot/godot.zip" -d "$RUNNER_TEMP/godot/bin"
+          sudo install -m 0755 "$RUNNER_TEMP/godot/bin/Godot_v4.3-stable_linux.x86_64" /usr/local/bin/godot
+          curl -fsSL "https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz" -o "$RUNNER_TEMP/godot/templates.tpz"
+          unzip -q "$RUNNER_TEMP/godot/templates.tpz" -d "$RUNNER_TEMP/godot/templates"
+          cp -a "$RUNNER_TEMP/godot/templates/templates/." "$HOME/.local/share/godot/export_templates/4.3.stable/"
+          godot --version
 
       - name: Configure Godot Android SDK paths
         shell: bash
